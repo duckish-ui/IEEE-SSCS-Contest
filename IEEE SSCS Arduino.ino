@@ -7,8 +7,8 @@
 #include <EEPROM.h>
 #include <time.h>
 
-const char* ssid = "Chanakya";
-const char* password = "9163974212";
+const char* ssid = "YOUR_WIFI_NAME";      // set your Wi-Fi name before flashing
+const char* password = "YOUR_WIFI_PASSWORD";  // never commit real credentials
 const int trigPin = 22;  // D22
 const int echoPin = 23;  // D23
 const int servoPins[4] = {19, 18, 14, 27};
