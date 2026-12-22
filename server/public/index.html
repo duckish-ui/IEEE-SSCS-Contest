@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PillPoint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>PillPoint</h1><button id="logout" class="quiet" hidden>Sign out</button></header>
+  <p id="error" role="alert" hidden></p>
+
+  <main id="auth" hidden>
+    <form id="auth-form">
+      <h2 id="auth-title">Sign in</h2>
+      <label id="name-row" hidden>Name <input name="name" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Continue</button>
+      <button type="button" id="auth-switch" class="quiet">Create an account</button>
+    </form>
+  </main>
+
+  <main id="home" hidden>
+    <section><h2>Needs attention</h2><ul id="alerts"></ul></section>
+    <section>
+      <h2>Dispensers</h2>
+      <div id="devices"></div>
+      <form id="add-device" class="row">
+        <label>New dispenser <input name="name" placeholder="Mom's kitchen" required maxlength="60"></label>
+        <button>Add</button>
+      </form>
+      <p id="token" hidden></p>
+    </section>
+    <section id="detail" hidden>
+      <h2 id="detail-name"></h2>
+      <h3>Schedule</h3>
+      <ul id="schedules"></ul>
+      <form id="add-schedule" class="row">
+        <label>Time <input name="time" type="time" required></label>
+        <label>Slot 1 <input name="p0" type="number" min="0" max="10" value="1"></label>
+        <label>Slot 2 <input name="p1" type="number" min="0" max="10" value="0"></label>
+        <label>Slot 3 <input name="p2" type="number" min="0" max="10" value="0"></label>
+        <label>Slot 4 <input name="p3" type="number" min="0" max="10" value="0"></label>
+        <button>Add time</button>
+      </form>
+      <form id="add-member" class="row">
+        <label>Share with (email) <input name="email" type="email" required></label>
+        <label>Role <select name="role"><option>caregiver</option><option>patient</option><option>doctor</option></select></label>
+        <button>Share</button>
+      </form>
+      <h3>History</h3>
+      <a id="csv">Download CSV</a>
+      <table><thead><tr><th>Date</th><th>Time</th><th>Pills (slots 1-4)</th><th>Status</th></tr></thead><tbody id="doses"></tbody></table>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
