@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: pillpoint
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck: { test: pg_isready -U pillpoint, interval: 2s, retries: 20 }
+  server:
+    build: server
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://pillpoint:${POSTGRES_PASSWORD:-local-only}@db:5432/pillpoint
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      SECURE_COOKIES: ${SECURE_COOKIES:-0}
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
+volumes: { data: }
