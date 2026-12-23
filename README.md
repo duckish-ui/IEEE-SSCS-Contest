@@ -1,5 +1,7 @@
 # PillPoint
 
+[![CI](https://github.com/duckish-ui/IEEE-SSCS-Contest/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/duckish-ui/IEEE-SSCS-Contest/actions/workflows/ci.yml)
+
 A pill dispenser for people with dementia, and the backend that keeps its schedule and dose history correct when Wi-Fi or power drops.
 
 3rd of 250+ teams, IEEE SSCS Arduino Contest. [Video](https://www.youtube.com/watch?v=Mfo9XYn5cXk)
@@ -56,6 +58,17 @@ To keep your data, run `docker compose up --build` from the repo root.
 1. Add a dispenser in the dashboard and copy its token.
 2. Copy `firmware/include/config.example.h` to `config.h` and fill it in.
 3. With [PlatformIO](https://platformio.org): `cd firmware && pio run -t upload`
+
+## Tests
+
+| Command | Folder | What it checks |
+|---|---|---|
+| `npm run typecheck` | `server/` | TypeScript types |
+| `npm test` | `server/` | Server tests, on a real Postgres |
+| `npm run sim` | `server/` | Dosing under injected power cuts and network outages |
+| `pio test -e native` | `firmware/` | C++ dose logic, on your computer (no ESP32 needed; requires a C++ compiler) |
+
+CI runs all of these on every pull request and every push to `main`, then compiles the ESP32 firmware and builds the server's Docker image.
 
 ## Simulator results
 
